@@ -1,7 +1,75 @@
-<!--index.wxml-->
-<navigation-bar title="Weixin" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<!--index.wxml 首页-->
+<navigation-bar title="疯狂猜词" back="{{false}}" color="#333" background="#FFF9E6"></navigation-bar>
 <scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    Weixin
+  <view class="container index-page">
+    <view class="emoji-wrap">{{emoji}}</view>
+    <view class="title-wrap">
+      <text class="title">疯狂猜词</text>
+      <text class="subtitle">聚会必备 · 一起猜</text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">游戏时间</text>
+      <view class="option-row time-options">
+        <block wx:for="{{timeOptions}}" wx:key="value">
+          <view
+            class="option-tag {{selectedTime === item.value ? 'active' : ''}} {{isCustomTime && item.value === 'custom' ? 'active' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="onTimeSelect"
+          >{{item.label}}</view>
+        </block>
+      </view>
+      <view class="custom-time-wrap" wx:if="{{isCustomTime}}">
+        <input
+          class="custom-time-input"
+          type="number"
+          placeholder="输入秒数(10-600)"
+          value="{{customTimeSeconds}}"
+          bindinput="onCustomTimeInput"
+        />
+        <text class="custom-time-unit">秒</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">词库分类</text>
+      <view class="category-row">
+        <view
+          wx:for="{{categoryRow1}}"
+          wx:key="key"
+          class="category-item {{selectedCategory === item.key ? 'active' : ''}}"
+          data-category="{{item.key}}"
+          bindtap="onCategorySelect"
+        >
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-text">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="category-row">
+        <view
+          wx:for="{{categoryRow2}}"
+          wx:key="key"
+          class="category-item {{selectedCategory === item.key ? 'active' : ''}}"
+          data-category="{{item.key}}"
+          bindtap="onCategorySelect"
+        >
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-text">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="rule-wrap">
+      <text class="rule-title">游戏规则</text>
+      <view class="rule-list">
+        <text class="rule-item">1. 一人持机，屏幕朝向其他人。</text>
+        <text class="rule-item">2. 其他人用语言或动作描述词语，持机者猜。</text>
+        <text class="rule-item">3. 猜对点左侧「猜对了」，放弃点右侧「跳过」。</text>
+        <text class="rule-item">4. 规定时间内猜对越多得分越高。</text>
+      </view>
+    </view>
   </view>
 </scroll-view>
+<view class="btn-wrap">
+  <view class="btn-primary" role="button" aria-label="开始游戏" bindtap="onStartGame">开始游戏</view>
+</view>

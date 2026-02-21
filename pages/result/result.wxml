@@ -1,0 +1,31 @@
+<!--result.wxml 结果页-->
+<navigation-bar title="本局结果" back="{{true}}" color="#333" background="#FFF9E6"></navigation-bar>
+<scroll-view class="result-scroll" scroll-y type="list">
+  <view class="result-page">
+    <view class="score-wrap">
+      <text class="score-label">猜对</text>
+      <text class="score-num">{{score}}</text>
+      <text class="score-unit">个词</text>
+    </view>
+    <text class="comment">{{comment}}</text>
+
+    <view class="review-wrap" wx:if="{{roundHistory.length > 0}}">
+      <text class="review-title">答案回顾</text>
+      <view class="review-header">
+        <text class="review-col answer-col">正确答案</text>
+        <text class="review-col status-col">答对/跳过</text>
+      </view>
+      <view class="review-list">
+        <view class="review-row" wx:for="{{roundHistory}}" wx:key="index">
+          <text class="review-col answer-col">{{item.word}}</text>
+          <text class="review-col status-col {{item.result === 'correct' ? 'status-correct' : 'status-skip'}}">{{item.result === 'correct' ? '答对' : '跳过'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="btns">
+      <button class="btn-primary" bindtap="onPlayAgain">再玩一局</button>
+      <button class="btn-secondary" bindtap="onBackHome">返回首页</button>
+    </view>
+  </view>
+</scroll-view>

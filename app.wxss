@@ -1,4 +1,17 @@
-/**app.wxss**/
+/**app.wxss - 疯狂猜词 浅色方案**/
+page {
+  --bg-page: #FFF9E6;
+  --color-primary: #FF6B35;
+  --color-correct: #4CAF50;
+  --color-skip: #9E9E9E;
+  --radius: 12rpx;
+  --text-dark: #333;
+  --text-muted: #666;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
 .container {
   height: 100%;
   display: flex;

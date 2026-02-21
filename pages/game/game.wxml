@@ -1,0 +1,21 @@
+<!--game.wxml 游戏页-->
+<view class="game-page">
+  <view class="top-bar">
+    <view class="countdown">{{countdown}}s</view>
+    <view class="score">已猜对 {{score}} 个</view>
+  </view>
+  <view class="word-area">
+    <text class="hint">请让持机者背对屏幕</text>
+    <text class="current-word">{{currentWord}}</text>
+  </view>
+  <view class="action-bar">
+    <view class="action-left" bindtap="onCorrect">
+      <text class="action-icon">✓</text>
+      <text class="action-text">猜对了</text>
+    </view>
+    <view class="action-right" bindtap="onSkip">
+      <text class="action-icon">→</text>
+      <text class="action-text">跳过</text>
+    </view>
+  </view>
+</view>
